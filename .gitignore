@@ -1,0 +1,36 @@
+# Logs
+*.log
+backend.log
+frontend.log
+frontend-install.log
+
+# Backend (Maven/Quarkus)
+backend/target/
+backend/.quarkus/
+backend/quarkus.log
+
+# Frontend (Angular/Node)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/npm-debug.log*
+
+# IDEs
+.idea/
+.vscode/*
+!.vscode/launch.json
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+*.swp
+*.swo
+*~
