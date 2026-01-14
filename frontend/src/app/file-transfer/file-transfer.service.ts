@@ -24,6 +24,14 @@ export interface FileTransferResponse {
   fileId?: string;
 }
 
+export interface FileInfo {
+  id: string;
+  fileName: string;
+  extension: string;
+  size: number;
+  lastModified: number;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -109,6 +117,25 @@ export class FileTransferService {
    */
   getStats(): Observable<any> {
     return this.http.get(`${this.baseUrl}/stats`);
+  }
+  
+  /**
+   * Lista todos os arquivos enviados
+   */
+  listFiles(): Observable<FileInfo[]> {
+    return this.http.get<FileInfo[]>(`${this.baseUrl}/files`).pipe(
+      catchError(error => {
+        console.error('Erro ao listar arquivos:', error);
+        return throwError(() => new Error(`Falha ao listar arquivos: ${error.message}`));
+      })
+    );
+  }
+  
+  /**
+   * Retorna a URL para visualizar um arquivo
+   */
+  getFileUrl(fileId: string): string {
+    return `${this.baseUrl}/files/${fileId}`;
   }
   
   /**
