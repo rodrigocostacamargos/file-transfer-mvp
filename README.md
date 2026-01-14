@@ -75,6 +75,16 @@ npm start
 
 O frontend estará disponível em: `http://localhost:4200`
 
+## 🐛 Debug do Backend (VS Code)
+
+- O backend já inicia com debug ativo por padrão na porta `5005` ao usar `./run-all.sh` ou `./run-backend.sh` (altere com `DEBUG_PORT=6000 ./run-all.sh` se quiser outra porta).
+- No VS Code há um `launch.json` pronto em `.vscode/launch.json`.
+- Passos:
+  1. Suba o backend: `./run-backend.sh` (ou `./run-all.sh`).
+  2. No VS Code, vá em Run and Debug → escolha **Attach Quarkus (5005)** → Start Debugging.
+  3. Coloque breakpoints no código do backend.
+  4. Se mudar a porta, ajuste a variável `DEBUG_PORT` no comando e edite o `port` no `launch.json`.
+
 ## 🧪 Como Testar
 
 ### 1. Testes Automatizados do Backend
